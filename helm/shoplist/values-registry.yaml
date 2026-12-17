@@ -1,0 +1,20 @@
+# values-registry.yaml - images from GitHub Container Registry (built by the CI pipeline)
+# Use together with values.yaml:
+#   helm upgrade --install shop ./helm/shoplist -n shop -f helm/shoplist/values-registry.yaml --set backend.image.tag=<commit> ...
+
+imagePullPolicy: IfNotPresent   # a commit id never changes, so a local copy is safe
+
+backend:
+  image:
+    repository: ghcr.io/ester-orzel/shoplist-backend
+    tag: latest                 # only a fallback. Pass the commit id with --set
+
+stats:
+  image:
+    repository: ghcr.io/ester-orzel/shoplist-stats
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/ester-orzel/shoplist-frontend
+    tag: latest
